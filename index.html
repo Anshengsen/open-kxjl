@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开销记录器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>我的开销</h1>
+            <div class="summary-section">
+                <span>总计</span>
+                <p id="total-expenses">¥0.00</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <h3>添加一笔新开销</h3>
+                <form id="add-expense-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expense-date">日期</label>
+                            <input type="date" id="expense-date" required>
+                        </div>
+                        <div class="form-group">
+                             <label for="expense-amount">金额 (¥)</label>
+                            <input type="number" id="expense-amount" placeholder="例如: 25.5" min="0.01" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-text">说明</label>
+                        <input type="text" id="expense-text" placeholder="例如: 咖啡、午餐..." required>
+                    </div>
+                    <button type="submit" class="add-btn">添加</button>
+                </form>
+            </div>
+            
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>历史记录</h3>
+                    <div class="data-management">
+                        <button id="export-data" title="导出备份">导出</button>
+                        <input type="file" id="import-file" accept=".json" style="display: none;">
+                        <button id="import-data" title="从备份导入">导入</button>
+                    </div>
+                </div>
+                <ul id="expense-list">
+                </ul>
+                <p id="empty-message" class="empty-state">还没有任何记录，快来添加一笔吧！</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+    <footer class="license-footer">
+        <a href="https://opensource.org/licenses/MIT" target="_blank">MIT License</a>
+    </footer>
+</body>
+</html>
